@@ -172,7 +172,8 @@ func insertionSortMobilTahun(arr *ArrMobil, n int, asc bool) { //Mengurutkan arr
 	for i := 1; i < n; i++ {
 		kunci := arr[i] //Elemen yang akan disisipkan ke posisi yang tepat
 		x := i - 1
-		for x >= 0 {
+		lanjut := true
+		for x >= 0 && lanjut {
 			harusMaju := false
 			if asc {
 				harusMaju = arr[x].tahunKeluar > kunci.tahunKeluar
@@ -183,7 +184,7 @@ func insertionSortMobilTahun(arr *ArrMobil, n int, asc bool) { //Mengurutkan arr
 				arr[x+1] = arr[x] //Menggeser elemen ke kanan
 				x--
 			} else {
-				x = -1 //set -1 agar loop berhenti
+				lanjut = false 
 			}
 		}
 		arr[x+1] = kunci
@@ -194,7 +195,8 @@ func insertionSortMobilNama(arr *ArrMobil, n int, asc bool) { //Mengurutkan arra
 	for i := 1; i < n; i++ {
 		kunci := arr[i]
 		x := i - 1
-		for x >= 0 {
+		lanjut := true
+		for x >= 0 && lanjut {
 			harusMaju := false
 			if asc {
 				harusMaju = arr[x].nama > kunci.nama
@@ -205,7 +207,7 @@ func insertionSortMobilNama(arr *ArrMobil, n int, asc bool) { //Mengurutkan arra
 				arr[x+1] = arr[x]
 				x--
 			} else {
-				x = -1
+				lanjut = false
 			}
 		}
 		arr[x+1] = kunci
@@ -513,12 +515,13 @@ func insertionSortMobilID(arr *ArrMobil, n int) { //Mengurutkan array mobil berd
 	for i := 1; i < n; i++ { //Digunakan sebagai persiapan sebelum binary search
 		kunci := arr[i]
 		x := i - 1
-		for x >= 0 {
+		lanjut := true
+		for x >= 0 && lanjut {
 			if arr[x].id > kunci.id {
 				arr[x+1] = arr[x]
 				x--
 			} else {
-				x = -1
+				lanjut = false
 			}
 		}
 		arr[x+1] = kunci
@@ -615,7 +618,8 @@ func insertionSortMobilNamaPabrikan(arr *ArrMobil, n int, asc bool) { //Insertio
 		kunci := arr[i]
 		namaKunci := cariNamaPabrikan(kunci.idPabrikan)
 		x := i - 1
-		for x >= 0 {
+		lanjut := true
+		for x >= 0 && lanjut {
 			namaCurr := cariNamaPabrikan(arr[x].idPabrikan)
 			harusMaju := false
 			if asc {
@@ -627,7 +631,7 @@ func insertionSortMobilNamaPabrikan(arr *ArrMobil, n int, asc bool) { //Insertio
 				arr[x+1] = arr[x]
 				x--
 			} else {
-				x = -1
+				lanjut = false
 			}
 		}
 		arr[x+1] = kunci
